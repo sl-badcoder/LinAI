@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEVENT · Agent demo</title>
+  <link rel="stylesheet" href="/demo.css"><script src="/demo.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="API explorer">SEVENT<span> / SIXT</span></a>
+    <a href="/linai" class="demo-link">LinAI ↗</a>
+    <div class="controls" aria-label="Playback controls"><button id="play" class="primary" disabled>Start</button><button id="next" hidden disabled>Next</button><button id="reset" disabled>Reset</button></div>
+  </header>
+  <main>
+    <p id="scenario-title" class="sr-only" role="status">Loading…</p>
+    <section class="dispatch" aria-label="Fleet operations request"><span class="dispatch-dot"></span><p id="dispatch-text" role="status">Schwabing · 2 cars needed</p></section>
+    <span id="playback-state" class="sr-only" role="status">Ready</span>
+    <section id="board" class="board" aria-label="Customer inbox, active conversation and the SIXT decision log"></section>
+    <footer class="summary">
+      <div class="summary-stat"><span class="eyebrow">RELOCATED</span><strong id="completed-count">0 / 2</strong></div>
+      <div class="summary-stat"><span class="eyebrow">CASHBACK</span><strong id="cashback-total">€0.00</strong></div>
+      <div class="summary-explanation"><p id="value-equation"></p><p id="summary-note">After approval and arrival.</p></div>
+      <div class="summary-stat net"><span class="eyebrow">ESTIMATED NET BENEFIT</span><strong id="net-benefit">€0.00</strong></div>
+    </footer>
+  </main>
+  <aside id="fleet-notification" role="status" aria-live="polite" hidden><span class="sixt-mark">SIXT</span><div><small>FLEET OPERATIONS</small><strong>2 compact cars needed</strong><span>Munich Schwabing</span></div></aside>
+  <div id="demo-cursor" aria-hidden="true" hidden><svg viewBox="0 0 32 38"><path d="M3 2v29l8-8 6 12 5-3-6-11h12Z"/></svg><span>DEMO</span></div>
+</body>
+</html>

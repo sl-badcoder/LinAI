@@ -43,6 +43,26 @@ test('HTTP backend retains MCP sessions, gates final actions and records gateway
     let ready=false;
     for(let i=0;i<100;i++){if(stdout.includes('SIXT Explorer')){ready=true;break;}if(child.exitCode!==null)break;await delay(50);}
     assert.ok(ready,stdout);
+    const demo = await fetch(`${base}/demo`);
+    assert.equal(demo.status, 200);
+    assert.match(await demo.text(), /SEVENT/);
+    const bot = await fetch(`${base}/alex-bot.png`);
+    assert.equal(bot.status, 200);
+    assert.match(bot.headers.get('content-type')!, /image\/png/);
+    assert.equal(Buffer.from(await bot.arrayBuffer()).subarray(1, 4).toString(), 'PNG');
+    const linai = await fetch(`${base}/linai`);
+    assert.equal(linai.status, 200);
+    assert.match(await linai.text(), /LinAI/);
+    const auction = await (await fetch(`${base}/api/linai`)).json() as any;
+    assert.equal(auction.compensation, 35);
+    assert.equal(auction.winner, 'leo');
+    assert.equal(auction.agents.some((agent: any) => 'minimum' in agent), false);
+    const demoData = await fetch(`${base}/api/demo`);
+    assert.equal(demoData.status, 200);
+    const demoScenario = await demoData.json() as any;
+    assert.equal(demoScenario.customers.length, 3);
+    assert.equal(demoScenario.events.filter((e: any) => e.kind === 'approval').length, 2);
+    assert.equal(requests.length, 0, 'demo must not call MCP or the gateway');
     const boot=await fetch(`${base}/api/state`),cookie=boot.headers.get('set-cookie')!.split(';')[0],initial=await boot.json() as any;
     assert.equal(initial.models.length,4);assert.equal(requests.length,0);
     const post=async(path:string,data:unknown,extra:Record<string,string>={})=>fetch(`${base}/api/${path}`,{method:'POST',headers:{cookie,origin:base,'Content-Type':'application/json','X-Explorer-Token':initial.csrf,...extra},body:JSON.stringify(data)});

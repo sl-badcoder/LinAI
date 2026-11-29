@@ -4,5 +4,5 @@
     "strict": true, "esModuleInterop": true, "skipLibCheck": true,
     "noEmit": true, "types": ["node"]
   },
-  "include": ["*.ts", "tests/*.ts"]
+  "include": ["*.ts", "src/**/*.ts", "tests/*.ts"]
 }

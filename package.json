@@ -6,7 +6,8 @@
     "start": "tsx server.ts",
     "setup": "tsx setup.ts",
     "check": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "demo": "tsx server.ts --demo"
   },
   "engines": {
     "node": ">=20.18"

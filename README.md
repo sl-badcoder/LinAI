@@ -121,3 +121,15 @@ Verified: CLI help, missing-key handling, MCP initialization, discovery of all 1
 
 Explorer verification: TypeScript and JavaScript syntax checks, shell syntax checks, 14 automated tests covering approval/cost logic, overview navigation, readable results, full approval terms, DOM interactions and HTTP integration against mock MCP/gateway services. The hidden-key setup flow was tested in a separate temporary directory, including file permissions. Live gateway calls and visual browser review remain unverified; browser automation was unavailable in this session.
 # LinAI
+
+
+## Local agent demos
+
+Run `npm run demo`, then open either demo:
+
+- **[Negotiation demo](http://127.0.0.1:3210/demo)**: an inbox with three customer agents, real Poisson valuations, scripted offers and counteroffers, an acceptance curve, user approval gates, and estimated net benefit after simulated arrival.
+- **[LinAI auction](http://127.0.0.1:3210/linai)**: a one-minute presentation with six operations-agent assessment steps and a sequential valuation checklist. Leo bids €50, Amy bids €40, Leo bids €35, and Amy withdraws. The popup simulates pressing Accept, then shows €89.48 gross relocation value minus €35 cashback as €54.48 estimated net benefit. The return is scheduled; arrival remains pending.
+
+Both demos reuse the deterministic Poisson model with simulated stock and demand. Public auction bids stay within its cashback limit. Personal schedules and minimum compensation remain outside the public auction payload. All conversations, approvals, and booking changes are simulated; no LLM, live MCP, or database calls are made. The demos use the presentation's bot artwork and dark/orange theme, and are linked from the explorer navigation.
+
+Use `npm run check` and `npm test` for local validation. Browser visual review was unavailable in this session.

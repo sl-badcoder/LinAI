@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LinAI · Agent auction</title><link rel="stylesheet" href="/demo.css"><link rel="stylesheet" href="/linai.css"><script defer src="/linai.js"></script></head>
+<body>
+<header class="topbar"><a class="brand" href="/linai">LinAI<span> / SIXT</span></a><a href="/demo" class="demo-link">Relocation demo ↗</a><div id="actions" class="controls"><button id="start" class="primary" disabled>Start</button><button id="reset" hidden>Replay</button></div></header>
+<main>
+<section id="stage" class="central-stage" data-scene="assessment" aria-label="LinAI simulation">
+<section id="assessment-scene" class="scene assessment-scene" aria-labelledby="decision-title">
+<div class="operations-thread"><div class="stage-actor"><span class="sixt-mark">SIXT</span><span>Operations Agent</span><span id="thinking-label" hidden>Thinking…</span><span id="thinking-indicator" class="thinking-indicator" hidden><i></i><i></i><i></i></span></div>
+<div class="current-decision"><h1 id="decision-title">One car. A smarter return.</h1><ol id="valuation-checklist" hidden></ol><p id="decision-text">Munich Airport · Friday, 15:00</p></div></div>
+</section>
+<section id="auction-scene" class="scene auction-scene" aria-labelledby="auction-title" hidden>
+<div class="stage-actor"><span class="sixt-mark">SIXT</span><span id="phase-label">PERSONAL AGENTS</span></div>
+<h1 id="auction-title">A better return.</h1><p id="auction-state"></p>
+<div class="auction-stage"><span id="cashback-label" class="eyebrow">LOWEST CASHBACK BID</span><strong id="price">—</strong><div id="rounds" aria-label="Auction prices" hidden></div></div>
+<div id="agents" class="agent-list"></div>
+
+
+</section>
+<section id="result-scene" class="scene result-scene" aria-label="Economic outcome" hidden><div class="stage-actor"><span class="sixt-mark">SIXT</span><span>OUTCOME</span></div><div id="outcome" hidden></div><footer class="summary"><div class="summary-stat"><span class="eyebrow">GROSS VALUE</span><strong id="gross-value">—</strong></div><div class="summary-stat"><span class="eyebrow">CASHBACK</span><strong id="cashback">—</strong></div><div class="summary-explanation"><p id="result-note"></p></div><div class="summary-stat net"><span class="eyebrow">ESTIMATED NET BENEFIT</span><strong id="savings">€0</strong></div></footer></section>
+</section><div id="activity" class="sr-only" role="log" aria-label="SIXT decision history"></div>
+</main>
+
+<div id="approval-dialog" role="dialog" aria-modal="true" aria-labelledby="approval-title" hidden><div class="approval-card"><div class="eyebrow">LEO’S PERSONAL AGENT</div><h2 id="approval-title">€35 cashback. Your call.</h2><p>Return at Munich Airport instead of Pasing.</p><p>Additional journey: about 30 minutes.</p><div class="approval-actions"><button id="decline">Keep original return</button><button id="accept" class="approval">Accept €35</button></div></div></div>
+<div id="demo-cursor" aria-hidden="true" hidden><svg viewBox="0 0 32 38"><path d="M3 2v29l8-8 6 12 5-3-6-11h12Z"/></svg><span>DEMO</span></div>
+</body></html>

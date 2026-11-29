@@ -10,6 +10,8 @@ import { Ajv } from 'ajv';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { ConfirmationGate, Ledger, MODELS } from './explorer.js';
+import { buildLinaiDemo } from './src/simulation/linai-demo.js';
+import { buildChatDemo } from './src/simulation/chat-demo.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 config({ path: resolve(root, '.env') });
@@ -113,12 +115,16 @@ const server = createServer(async (req, res) => {
   try {
     if (!url.pathname.startsWith('/api/')) {
       if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed.' });
-      const files: Record<string, [string, string]> = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'] };
+      const files: Record<string, [string, string]> = { '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/style.css': ['style.css', 'text/css'],
+        '/linai': ['linai.html', 'text/html'], '/linai/': ['linai.html', 'text/html'], '/linai.js': ['linai.js', 'text/javascript'], '/linai.css': ['linai.css', 'text/css'],
+        '/demo': ['demo.html', 'text/html'], '/demo/': ['demo.html', 'text/html'], '/demo.css': ['demo.css', 'text/css'], '/demo.js': ['demo.js', 'text/javascript'], '/alex-bot.png': ['alex-bot.png', 'image/png'], '/bea-bot.png': ['bea-bot.png', 'image/png'], '/chris-bot.png': ['chris-bot.png', 'image/png'] };
       const file = files[url.pathname];
       if (!file) return send(res, 404, { error: 'Not found.' });
       res.writeHead(200, { 'Content-Type': file[1], 'Cache-Control': 'no-store' });
       res.end(readFileSync(resolve(root, 'web', file[0]))); return;
     }
+    if (req.method === 'GET' && url.pathname === '/api/linai') return send(res, 200, buildLinaiDemo());
+    if (req.method === 'GET' && url.pathname === '/api/demo') return send(res, 200, buildChatDemo());
     const session = browserSession(req, res);
     if (req.method === 'GET' && url.pathname === '/api/state') {
       return send(res, 200, { csrf, tools: session.tools, live: session.live, models: MODELS,
@@ -214,10 +220,11 @@ const cleanup = setInterval(() => {
 }, 60_000).unref();
 server.on('error', () => { console.error(`Cannot listen on port ${port}. Another explorer may already be running.`); process.exitCode = 1; });
 server.listen(port, '127.0.0.1', () => {
-  console.log(`\nSIXT Explorer → ${origin}\nPress Ctrl+C to stop. No tool or AI calls run automatically.\n`);
+  const entry = process.argv.includes('--demo') ? `${origin}/demo` : origin;
+  console.log(`\nSIXT Explorer → ${entry}\nPress Ctrl+C to stop. No tool or AI calls run automatically.\n`);
   if (process.env.OPEN_BROWSER === '1') {
     const command = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'explorer.exe' : 'xdg-open';
-    spawn(command, [origin], { stdio: 'ignore' }).on('error', () => console.log(`Open ${origin} in your browser.`));
+    spawn(command, [entry], { stdio: 'ignore' }).on('error', () => console.log(`Open ${entry} in your browser.`));
   }
 });
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => {
